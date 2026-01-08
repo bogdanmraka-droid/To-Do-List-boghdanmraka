@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="img/todo.png" type="image/png" />
+</head>
+
+<body>
+  <h1>My To-Do List</h1>
+  <div class="todo-container">
+    <select id="status">
+      <option value="All">All</option>
+      <option value="Planned">Planned</option>
+      <option value="In Progress">In Progress</option>
+      <option value="Done">Done</option>
+    </select>
+    <select id="sort" aria-label="Sort">
+      <option value="time">Sort: Time</option>
+      <option value="title">Sort: Title</option>
+      <option value="rating">Sort: Rating</option>
+    </select>
+    <button id="add-button">Add</button>
+  </div>
+
+  <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+
+  <div id="event-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel" role="document">
+      <button class="modal-close" id="event-cancel" aria-label="Close">×</button>
+      <h2>Add Event</h2>
+      <label for="event-title" class="visually-hidden">Event title</label>
+      <input id="event-title" type="text" placeholder="Event title" />
+
+      <label for="event-status" class="visually-hidden">Event status</label>
+      <select id="event-status">
+        <option value="Planned">Planned</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Done">Done</option>
+      </select>
+
+      <label class="visually-hidden" for="event-priority">Priority</label>
+      <div id="event-priority" class="star-rating" aria-label="Priority" role="radiogroup">
+        <button type="button" class="star" data-value="1" aria-checked="false" role="radio" aria-label="1 star">☆</button>
+        <button type="button" class="star" data-value="2" aria-checked="false" role="radio" aria-label="2 stars">☆</button>
+        <button type="button" class="star" data-value="3" aria-checked="false" role="radio" aria-label="3 stars">☆</button>
+        <button type="button" class="star" data-value="4" aria-checked="false" role="radio" aria-label="4 stars">☆</button>
+        <button type="button" class="star" data-value="5" aria-checked="false" role="radio" aria-label="5 stars">☆</button>
+      </div>
+
+      <div class="modal-actions">
+        <button id="event-save">Save</button>
+        <button id="event-cancel-2" class="secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
